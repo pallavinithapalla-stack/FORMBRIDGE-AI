@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8fc">
+    <meta name="description" content="Understand application forms with clear English and Telugu guidance.">
+    <title>FormBridge AI — forms, made clearer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FormBridge AI home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 5.5h9l6 6V25a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M18 5.8v6h6M11.5 17h9M11.5 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m22 22 1.4 1.4L27 20" stroke="#52C7B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong>formbridge<span>ai</span></strong><small>CLARITY FOR EVERY FORM</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#workspace" data-i18n="navWorkspace">Workspace</a>
+        <a class="nav-link" href="#how-it-works" data-i18n="navHow">How it works</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="privacy-chip"><span class="status-dot"></span><span data-i18n="privacyLabel">Private by design</span></span>
+        <label class="sr-only" for="language" data-i18n="languageLabel">Display language</label>
+        <select id="language" class="language-select" aria-label="Display language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు</option>
+          <option value="both">English + తెలుగు</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="workspace">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="sparkle">✳</span><span data-i18n="eyebrow">YOUR PERSONAL FORM GUIDE</span></div>
+          <h1 data-i18n="heroTitle">Paperwork shouldn't<br>stand in your way.</h1>
+          <p class="hero-intro" data-i18n="heroIntro">Make sense of applications, one clear step at a time. Upload a form and get helpful guidance in the language you’re most comfortable with.</p>
+          <div class="hero-points">
+            <span><span class="point-check">✓</span><span data-i18n="pointOne">Understand every field</span></span>
+            <span><span class="point-check">✓</span><span data-i18n="pointTwo">Know what to prepare</span></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+          <div class="art-sheet"><div class="art-sheet-top"><span></span><span></span><span></span></div><div class="art-title"></div><div class="art-line wide"></div><div class="art-line"></div><div class="art-fields"><span></span><span></span></div><div class="art-line wide"></div><div class="art-line short"></div><div class="art-signature"></div></div>
+          <div class="art-badge badge-check"><span>✓</span><div><strong>Form understood</strong><small>Ready when you are</small></div></div>
+          <div class="art-badge badge-language"><span class="language-glyph">అ</span><div><strong>Made for you</strong><small>English · తెలుగు</small></div></div>
+          <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Form analysis workspace">
+        <article class="panel upload-panel">
+          <div class="panel-heading">
+            <div class="step-index">01</div>
+            <div><h2 data-i18n="uploadTitle">Start with your form</h2><p data-i18n="uploadSubtitle">Upload a PDF application to get a clear, helpful breakdown.</p></div>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a PDF to upload">
+            <input id="file-input" type="file" accept=".pdf,application/pdf" hidden>
+            <div class="upload-icon"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 18V4m0 0L8.5 9.5M14 4l5.5 5.5M5 17.5v4A2.5 2.5 0 0 0 7.5 24h13a2.5 2.5 0 0 0 2.5-2.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <strong data-i18n="dropTitle">Drop your PDF here</strong>
+            <span data-i18n="dropOr">or <span class="browse-link">browse files</span></span>
+            <small data-i18n="dropLimit">PDF only · Up to 10 MB</small>
+          </div>
+          <div id="file-card" class="file-card" hidden>
+            <span class="file-type">PDF</span>
+            <span class="file-meta"><strong id="file-name"></strong><small id="file-details"></small></span>
+            <button type="button" class="remove-file" id="remove-file" aria-label="Remove PDF">×</button>
+          </div>
+          <div class="consent-box">
+            <label class="consent-label"><input id="consent" type="checkbox"><span class="custom-checkbox"></span><span data-i18n="consentText">I agree to send the text extracted from this form to OpenAI for analysis.</span></label>
+            <p><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13 3.4v4.1c0 3-2.1 5.4-5 7-2.9-1.6-5-4-5-7V3.4L8 1.5Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.8 7.7 1.5 1.5 3-3.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="privacyNote">Your PDF is processed in memory and isn’t saved by this app. Form text is shared only after you agree.</span></p>
+          </div>
+          <button id="analyze-button" class="primary-button" type="button" disabled><span data-i18n="analyzeButton">Understand my form</span><span class="button-arrow">→</span></button>
+          <div id="analysis-progress" class="analysis-progress" role="status" aria-live="polite" aria-busy="false" hidden>
+            <div class="progress-heading"><span id="progress-title"></span><span id="progress-detail"></span></div>
+            <div id="progress-track" class="progress-track" role="progressbar" aria-label="PDF analysis progress" aria-valuemin="0" aria-valuemax="100">
+              <span id="progress-fill" class="progress-fill"></span>
+            </div>
+            <ol class="progress-steps">
+              <li data-progress-step="upload"><span class="progress-step-icon">1</span><span data-i18n="progressUpload">Upload PDF</span></li>
+              <li data-progress-step="analysis"><span class="progress-step-icon">2</span><span data-i18n="progressAnalysis">Read PDF and analyze fields</span></li>
+              <li data-progress-step="guide"><span class="progress-step-icon">3</span><span data-i18n="progressGuide">Prepare your bilingual guide</span></li>
+            </ol>
+          </div>
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+        </article>
+
+        <aside class="side-column">
+          <article class="panel reassurance-panel">
+            <div class="reassurance-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5.5c0 4.1-2.9 7.5-7 9.5-4.1-2-7-5.4-7-9.5V6l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3 data-i18n="trustTitle">Your documents stay yours.</h3>
+            <p data-i18n="trustBody">Files are read temporarily to prepare your explanation. We never save or keep your uploaded PDF.</p>
+            <div class="trust-divider"></div>
+            <div class="trust-row"><span class="trust-check">✓</span><span data-i18n="trustPointOne">You decide when to share text</span></div>
+            <div class="trust-row"><span class="trust-check">✓</span><span data-i18n="trustPointTwo">No personal answers are invented</span></div>
+          </article>
+          <article class="tip-card"><div class="tip-icon">✳</div><div><strong data-i18n="tipTitle">A little tip</strong><p data-i18n="tipBody">Clear, upright scans work best. Scanned PDFs need Tesseract OCR installed.</p></div></article>
+        </aside>
+      </section>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <div class="results-heading">
+          <div><div class="eyebrow"><span class="sparkle">✳</span><span data-i18n="resultsEyebrow">YOUR FORM, MADE CLEARER</span></div><h2 data-i18n="resultsTitle">A guide to your application</h2><p id="result-file-summary"></p></div>
+          <button id="download-button" class="secondary-button" type="button"><span>↓</span><span data-i18n="downloadButton">Download guide</span></button>
+        </div>
+        <div id="truncation-note" class="notice-banner" hidden></div>
+        <article class="panel overview-card">
+          <div class="section-label"><span class="section-icon">✳</span><span data-i18n="overviewLabel">AT A GLANCE</span></div>
+          <h3 id="form-title"></h3>
+          <div class="overview-grid"><div><span class="mini-label" data-i18n="purposeLabel">WHAT THIS FORM IS FOR</span><p id="form-purpose"></p></div><div><span class="mini-label" data-i18n="summaryLabel">IN SIMPLE TERMS</span><p id="form-summary"></p></div></div>
+          <div id="result-counts" class="result-counts"></div>
+        </article>
+        <div class="status-board">
+          <article class="panel status-card status-completed">
+            <div class="status-card-heading"><span class="status-symbol">✓</span><span data-i18n="completedLabel">COMPLETED</span><span id="completed-count" class="status-count">0</span></div>
+            <p data-i18n="completedDescription">Required fields with a clear answer in this PDF.</p>
+            <div id="completed-fields-list" class="status-list"></div>
+          </article>
+          <article class="panel status-card status-missing">
+            <div class="status-card-heading"><span class="status-symbol">!</span><span data-i18n="missingLabel">MISSING</span><span id="missing-count" class="status-count">0</span></div>
+            <p data-i18n="missingDescription">Required fields the PDF clearly shows as blank.</p>
+            <div id="missing-fields-list" class="status-list"></div>
+          </article>
+          <article class="panel status-card status-unclear">
+            <div class="status-card-heading"><span class="status-symbol">?</span><span data-i18n="unclearLabel">UNCLEAR</span><span id="unclear-count" class="status-count">0</span></div>
+            <p data-i18n="unclearDescription">Fields whose answers could not be verified reliably.</p>
+            <div id="unclear-fields-list" class="status-list"></div>
+          </article>
+        </div>
+        <div class="results-grid">
+          <article class="panel result-card"><div class="section-label"><span class="section-icon blue">▤</span><span data-i18n="fieldsLabel">FIELD-BY-FIELD GUIDE</span></div><div id="fields-list" class="stack-list"></div></article>
+          <article class="panel result-card"><div class="section-label"><span class="section-icon green">✓</span><span data-i18n="documentsLabel">DOCUMENTS TO PREPARE</span></div><div id="documents-list" class="stack-list"></div></article>
+          <article class="panel result-card"><div class="section-label"><span class="section-icon violet">↗</span><span data-i18n="stepsLabel">YOUR STEP-BY-STEP GUIDE</span></div><ol id="steps-list" class="steps-list"></ol></article>
+        </div>
+        <article id="warnings-card" class="panel warning-card" hidden><div class="section-label"><span class="section-icon amber">!</span><span data-i18n="warningsLabel">IMPORTANT TO REMEMBER</span></div><ul id="warnings-list"></ul></article>
+        <p class="disclaimer" data-i18n="disclaimer">This guide is an aid to understanding, not official advice. Always follow the instructions from the form's issuing organization.</p>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-heading"><div class="eyebrow"><span class="sparkle">✳</span><span data-i18n="howEyebrow">A SIMPLER WAY FORWARD</span></div><h2 data-i18n="howTitle">Three steps to feeling ready.</h2></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="how-number">01</span><div class="how-icon upload-small">↑</div><h3 data-i18n="howOneTitle">Choose your form</h3><p data-i18n="howOneBody">Upload a PDF application from a school, government office, or institution.</p></article>
+          <article class="how-card"><span class="how-number">02</span><div class="how-icon sparkle-small">✳</div><h3 data-i18n="howTwoTitle">Get a clear explanation</h3><p data-i18n="howTwoBody">See each field, required documents, and the details you'll need to prepare.</p></article>
+          <article class="how-card"><span class="how-number">03</span><div class="how-icon check-small">✓</div><h3 data-i18n="howThreeTitle">Move forward with confidence</h3><p data-i18n="howThreeBody">Follow practical next steps in simple English or Telugu, at your own pace.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 5.5h9l6 6V25a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M18 5.8v6h6M11.5 17h9M11.5 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong>formbridge<span>ai</span></strong><small data-i18n="footerTagline">A little more clarity. A lot more confidence.</small></span></a><span data-i18n="footerNote">Built to make important paperwork easier for everyone.</span></footer>
+  </body>
+</html>
